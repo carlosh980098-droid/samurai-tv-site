@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samurai TV - Canais, Filmes, Séries e Futebol</title>
+    <link rel="icon" type="image/png" href="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029692217/mRGwDJmoGJxbfQse.png">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background effects */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-effects::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 50% 30%, rgba(180, 0, 0, 0.15) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .bg-effects::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(180, 0, 0, 0.08), transparent);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 60, 60, 0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            25% { opacity: 1; }
+            50% { transform: translateY(-100px) translateX(20px); opacity: 0.5; }
+            75% { opacity: 0.3; }
+            100% { transform: translateY(-200px) translateX(-10px); opacity: 0; }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo-wrapper {
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo-wrapper img {
+            width: 220px;
+            height: 220px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 30px rgba(255, 0, 0, 0.4));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo-wrapper img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 50px rgba(255, 0, 0, 0.6));
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Title */
+        .title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #ff3c3c 50%, #cc0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 1.2s ease-out 0.3s both;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            animation: fadeIn 1.2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            max-width: 600px;
+            width: 100%;
+            margin-bottom: 50px;
+            animation: fadeIn 1.2s ease-out 0.7s both;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 60, 60, 0.15);
+            border-radius: 12px;
+            padding: 20px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            background: rgba(255, 60, 60, 0.08);
+            border-color: rgba(255, 60, 60, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 18px 45px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+            animation: fadeIn 1.2s ease-out 1s both;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .whatsapp-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+        }
+
+        /* Slash decoration */
+        .slash-left, .slash-right {
+            position: fixed;
+            width: 3px;
+            height: 200px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 0, 0, 0.4), transparent);
+            transform: rotate(-20deg);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slash-left {
+            top: 20%;
+            left: 8%;
+        }
+
+        .slash-right {
+            bottom: 20%;
+            right: 8%;
+            transform: rotate(20deg);
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .logo-wrapper img {
+                width: 160px;
+                height: 160px;
+            }
+
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .whatsapp-btn {
+                font-size: 1.1rem;
+                padding: 15px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-effects"></div>
+    <div class="slash-left"></div>
+    <div class="slash-right"></div>
+
+    <div class="particles">
+        <div class="particle" style="left:10%; top:80%; animation-delay:0s;"></div>
+        <div class="particle" style="left:25%; top:70%; animation-delay:1s;"></div>
+        <div class="particle" style="left:45%; top:85%; animation-delay:2s;"></div>
+        <div class="particle" style="left:65%; top:75%; animation-delay:3s;"></div>
+        <div class="particle" style="left:80%; top:90%; animation-delay:1.5s;"></div>
+        <div class="particle" style="left:90%; top:60%; animation-delay:4s;"></div>
+        <div class="particle" style="left:15%; top:50%; animation-delay:2.5s;"></div>
+        <div class="particle" style="left:55%; top:65%; animation-delay:3.5s;"></div>
+    </div>
+
+    <div class="container">
+        <div class="logo-wrapper">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029692217/mRGwDJmoGJxbfQse.png" alt="Samurai TV Logo">
+        </div>
+
+        <h1 class="title">Samurai TV</h1>
+        <p class="subtitle">O melhor do entretenimento na sua casa</p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📺</div>
+                <div class="feature-text">Canais ao Vivo</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎬</div>
+                <div class="feature-text">Filmes</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎭</div>
+                <div class="feature-text">Séries</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚽</div>
+                <div class="feature-text">Futebol</div>
+            </div>
+        </div>
+
+        <a href="https://wa.me/5511962193901?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Samurai%20TV" target="_blank" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Fale Conosco
+        </a>
+
+        <div class="footer">SAMURAI TV &copy; 2026 — Todos os direitos reservados</div>
+    </div>
+</body>
+</html>
